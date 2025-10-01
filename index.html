@@ -1,0 +1,3101 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void - A Unblocked Proxy</title>
+  <link rel="icon" type="image/png" href="/Screenshot_2025-05-18_11.25.04_AM-removebg-preview.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  
+  <!-- Add futuristic fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Ensure Ultraviolet scripts are loaded in the correct order -->
+  <script src="/uv/uv.bundle.js"></script>
+  <script src="/uv/uv.config.js"></script>
+  <script src="/uv/uv.sw.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0f1f 0%, #1a1f3f 100%);
+      font-family: 'Rajdhani', sans-serif;
+      color: #e2e8f0;
+    }
+    .category-card {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      box-shadow: 0 8px 12px -3px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      background: rgba(79, 70, 229, 0.05);
+      border-color: rgba(79, 70, 229, 0.2);
+      box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
+    }
+
+    .sidebar-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+      transition: width 0.3s ease;
+    }
+
+    .app-card {
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      background: rgba(79, 70, 229, 0.1);
+      border-color: rgba(79, 70, 229, 0.3);
+      box-shadow: 0 8px 12px rgba(79, 70, 229, 0.1);
+    }
+
+    .app-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .app-card:hover .app-icon {
+      transform: scale(1.1);
+    }
+
+    .app-name {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .app-card:hover .app-name {
+      color: white;
+    }
+
+    /* Update Search Container styles */
+    .search-container {
+      backdrop-filter: blur(12px);
+      background: rgba(79, 70, 229, 0.03);
+      border: 1px solid rgba(79, 70, 229, 0.15);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .search-bar {
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1.25rem;
+      font-size: 1rem;
+      color: #e2e8f0;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar:focus {
+      border-color: rgba(79, 70, 229, 0.4);
+      box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
+      color: white;
+    }
+
+    /* Update grid layout */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1.25rem;
+      padding: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .app-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+
+    /* Category indicators */
+    .category-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      background: rgba(79, 70, 229, 0.05);
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      color: #a5b4fc;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #6366f1;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+    /* Mobile Navigation Bar Styles */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 50;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .mobile-nav-item i {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+    .mobile-nav-item.active {
+      color: #3b82f6;
+    }
+    @media (min-width: 768px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+    .space-glow {
+      text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Update sidebar styles with sleek design */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 80px;
+      background: rgba(15, 23, 42, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 0;
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateX(0);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 45;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(139, 92, 246, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .sidebar:hover {
+      width: 280px;
+      background: rgba(15, 23, 42, 0.25);
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(139, 92, 246, 0.2);
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1rem;
+      color: #a5b4fc;
+      text-decoration: none;
+      border-radius: 16px;
+      margin: 0.5rem 1rem;
+      width: calc(100% - 2rem);
+      height: 56px;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Orbitron', monospace;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .sidebar-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 16px;
+    }
+
+    .sidebar-item:hover::before {
+      opacity: 1;
+    }
+
+    .sidebar-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+      transition: width 0.3s ease;
+      border-radius: 1px;
+    }
+
+    .sidebar-item:hover::after {
+      width: 100%;
+    }
+
+    .sidebar-item i {
+      font-size: 1.5rem;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      z-index: 2;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-item:hover i {
+      transform: scale(1.2);
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+      filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.6));
+    }
+
+    .sidebar-item-label {
+      margin-left: 1rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar:hover .sidebar-item-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .sidebar-item:hover .sidebar-item-label {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+    }
+
+    @media (min-width: 768px) {
+      .main-content {
+        margin-left: 80px;
+      }
+      .sidebar {
+        transform: translateX(0);
+      }
+      .sidebar-toggle {
+        display: none;
+      }
+    }
+    @media (max-width: 767px) {
+      .sidebar {
+        transform: translateX(-100%);
+        left: 0;
+        top: 0;
+        height: 100vh;
+        border-radius: 0;
+      }
+      
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0;
+      }
+    }
+    .top-bar {
+      display: none !important;
+    }
+
+    .typing-text {
+      animation: typing 2s steps(40, end), blink-caret 0.75s step-end infinite;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #6366f1;
+    }
+    
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: #6366f1 }
+    }
+    
+    #settings-modal .border-indigo-500/20 {
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    #settings-modal select option {
+      background-color: #1f2937;
+    }
+
+    #settings-modal input:focus,
+    #settings-modal select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+    }
+
+    #settings-modal .theme-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    #settings-modal h3 {
+      letter-spacing: 0.5px;
+    }
+
+    #settings-modal .space-glow {
+      text-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Side Panel styles */
+    .side-panel {
+      position: fixed;
+      top: 0;
+      left: 80px; /* Width of the sidebar */
+      bottom: 0;
+      width: calc(100% - 80px); /* Full width minus sidebar width */
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(15px);
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      z-index: 40;
+      overflow: hidden;
+      border-left: 1px solid rgba(79, 70, 229, 0.2);
+      border: 1px solid rgba(79, 70, 229, 0.1);
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2), 
+        inset 0 1px 5px rgba(79, 70, 229, 0.1);
+    }
+
+    .side-panel.active {
+      transform: translateX(0);
+    }
+
+    #panel-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      .side-panel {
+        left: 0; /* Start from the left edge on mobile */
+        width: 100%; /* Take full width */
+        top: 0;
+        bottom: 56px; /* Leave space for mobile nav bar */
+        transform: translateX(100%);
+        border-left: none;
+      }
+
+      .side-panel.active {
+        transform: translateX(0);
+      }
+
+      #close-panel {
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 0.5rem;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1.25rem;
+      padding: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .app-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+
+    .app-card {
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      background: rgba(79, 70, 229, 0.1);
+      border-color: rgba(79, 70, 229, 0.3);
+      box-shadow: 0 8px 12px rgba(79, 70, 229, 0.1);
+    }
+
+    .app-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .app-card:hover .app-icon {
+      transform: scale(1.1);
+    }
+
+    .app-name {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .app-card:hover .app-name {
+      color: white;
+    }
+
+    /* Category indicators */
+    .category-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      background: rgba(79, 70, 229, 0.05);
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    /* Update Search Container styles */
+    .search-container {
+      backdrop-filter: blur(12px);
+      background: rgba(79, 70, 229, 0.03);
+      border: 1px solid rgba(79, 70, 229, 0.15);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .search-bar {
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1.25rem;
+      font-size: 1rem;
+      color: #e2e8f0;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar:focus {
+      border-color: rgba(79, 70, 229, 0.4);
+      box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
+      color: white;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+    }
+
+    .sidebar-logo::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .sidebar-logo:hover::before {
+      opacity: 1;
+    }
+
+    .sidebar-logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.3));
+    }
+
+    .sidebar-logo:hover img {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8));
+    }
+    
+    /* New style for sidebar toggle */
+    .sidebar-toggle {
+      position: absolute;
+      top: 100px; /* Position under the logo */
+      left: 8px; /* Aligned with sidebar */
+      background: rgba(79, 70, 229, 0.2);
+      color: #a5b4fc;
+      border: none;
+      border-radius: 0.5rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 50;
+    }
+
+    .sidebar-toggle:hover {
+      background: rgba(79, 70, 229, 0.3);
+      color: white;
+    }
+
+    @media (min-width: 768px) {
+      .sidebar-toggle {
+        display: none;
+      }
+    }
+    
+    /* Update the line styles in the sidebar */
+    .sidebar .w-8 {
+      width: 48px; 
+      height: 1px;
+      background-color: rgba(79, 70, 229, 0.3);
+      margin-bottom: 1rem;
+    }
+    
+    /* New styles for update notification positioning */
+    #update-notification-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 48px;
+      height: 48px;
+      z-index: 50;
+      transition: all 0.3s ease;
+    }
+
+    #update-notification-modal {
+      position: fixed;
+      bottom: 72px; 
+      right: 16px;
+      width: 400px; 
+      max-height: 500px; 
+      background: linear-gradient(to bottom right, rgba(23, 37, 84, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+      display: flex;
+      flex-direction: column;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(79, 70, 229, 0.1);
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2), 
+        inset 0 1px 5px rgba(79, 70, 229, 0.1);
+    }
+
+    #update-notification-modal.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #update-notification-modal .modal-header {
+      background: rgba(79, 70, 229, 0.2);
+      border-bottom: 1px solid rgba(79, 70, 229, 0.2);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #update-notification-modal .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #update-notification-modal .modal-header h2 i {
+      color: #6366f1;
+      font-size: 1.5rem;
+    }
+
+    #update-notification-modal .modal-content {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #update-notification-modal .update-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 1rem;
+      padding: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    #update-notification-modal .update-item:hover {
+      background: rgba(79, 70, 229, 0.1);
+      border-color: rgba(79, 70, 229, 0.4);
+      transform: translateY(-5px);
+    }
+
+    #update-notification-modal .update-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    #update-notification-modal .update-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    #update-notification-modal .update-details {
+      flex-grow: 1;
+    }
+
+    #update-notification-modal .update-details h3 {
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+
+    #update-notification-modal .update-details p {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+
+    #update-notification-modal .update-tags {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    #update-notification-modal .update-tag {
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    #update-notification-modal .modal-footer {
+      background: rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(79, 70, 229, 0.2);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #update-notification-modal .modal-footer a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #6366f1;
+      transition: color 0.3s ease;
+    }
+
+    #update-notification-modal .modal-footer a:hover {
+      color: #4f46e5;
+    }
+
+    /* Toggle checkbox styles */
+    .toggle-checkbox {
+      position: relative;
+      width: 4rem; 
+      height: 2rem; 
+      background: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-checkbox::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 2px;
+      transform: translateY(-50%);
+      width: 1.5rem; 
+      height: 1.5rem; 
+      background: white;
+      border-radius: 50%;
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .toggle-checkbox input {
+      opacity: 0;
+      position: absolute;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .toggle-checkbox input:checked ~ .slider {
+      background-color: rgba(79, 70, 229, 0.3);
+    }
+
+    .toggle-checkbox input:checked ~ .slider::before {
+      transform: translateX(calc(4rem - 1.75rem)) translateY(-50%); 
+    }
+
+    .checkmark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      color: #6366f1;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-checkbox input:checked + .checkmark {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    @keyframes checkmarkAppear {
+      0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes togglePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .toggle-checkbox input:checked ~ .slider {
+      animation: togglePulse 0.3s ease-in-out;
+    }
+    
+    .bg-card {
+      background: rgba(15, 23, 42, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .bg-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .bg-card:hover::before {
+      opacity: 1;
+    }
+
+    .bg-card.active {
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+    }
+
+    .bg-card.active::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      color: #6366f1;
+      font-size: 1rem;
+    }
+    .virtual-pet {
+      position: fixed;
+      z-index: 1000;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      pointer-events: all;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+
+    .virtual-pet:hover {
+      transform: scale(1.1);
+    }
+
+    .virtual-pet img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    
+    /* Cursor styles with neon effect and point cursor */
+    body {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z' fill='url(%23purpleGradient)' stroke-opacity='0.7'/%3E%3Cdefs%3E%3ClinearGradient id='purpleGradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a855f7;stop-opacity:0.8'/%3E%3Cstop offset='100%25' style='stop-color:%236366f1;stop-opacity:0.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E"), pointer;
+    }
+
+    a, button, .cursor-pointer, 
+    .sidebar-item, .app-card, 
+    .category-card, .widget {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z' fill='url(%23purpleGradient)' stroke-opacity='0.7'/%3E%3Cdefs%3E%3ClinearGradient id='purpleGradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a855f7;stop-opacity:0.8'/%3E%3Cstop offset='100%25' style='stop-color:%236366f1;stop-opacity:0.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E"), pointer;
+    }
+    
+    /* Text selection cursor */
+    ::selection {
+      background-color: rgba(99, 102, 241, 0.3);
+      color: white;
+    }
+    
+    #toolbar-menu {
+      z-index: 9999; /* Ensure menu is above iframe */
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 0.5rem;
+      width: 12rem;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      transform-origin: top right;
+      transition: all 0.2s ease;
+    }
+
+    #toolbar-menu.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    #toolbar-menu .py-2 button {
+      transition: all 0.2s ease;
+    }
+
+    #toolbar-menu .py-2 button:hover {
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    /* Update iframe container styles */
+    .flex-1.relative {
+      position: relative;
+      z-index: 1; /* Lower z-index than toolbar */
+    }
+
+    /* Update toolbar styles */
+    .flex.items-center.px-4.py-2 {
+      position: relative;
+      z-index: 50; /* Higher z-index than iframe */
+    }
+  </style>
+</head>
+<body class="bg-slate-900 h-screen flex flex-col items-center justify-center overflow-hidden">
+  
+  <div class="sidebar">
+    <a href="#" onclick="window.location.reload()" class="sidebar-logo mb-4">
+      <img src="/Screenshot_2025-05-18_11.25.04_AM-removebg-preview.png" alt="Void Logo" class="w-12 h-12">
+    </a>
+    
+    <div class="sidebar-divider"></div>
+
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <a href="#" class="sidebar-item" onclick="openCategory('games')">
+      <i class="fas fa-gamepad"></i>
+      <span class="sidebar-item-label">Games</span>
+    </a>
+    
+    <a href="#" class="sidebar-item" onclick="openCategory('ai')">
+      <i class="fas fa-robot"></i>
+      <span class="sidebar-item-label">AI Tools</span>
+    </a>
+    
+    <a href="#" class="sidebar-item" onclick="openCategory('proxy')">
+      <i class="fas fa-globe"></i>
+      <span class="sidebar-item-label">Proxy</span>
+    </a>
+    
+    <a href="#" class="sidebar-item" onclick="openCategory('movies')">
+      <i class="fas fa-film"></i>
+      <span class="sidebar-item-label">Movies</span>
+    </a>
+
+    <a href="#" class="sidebar-item" onclick="openCategory('cheats')">
+      <i class="fas fa-code"></i>
+      <span class="sidebar-item-label">Cheats</span>
+    </a>
+    
+    <div class="sidebar-divider"></div>
+    
+    <!-- Add Partners Link -->
+    <a href="#" class="sidebar-item" onclick="openCategory('partners')">
+      <i class="fas fa-handshake"></i>
+      <span class="sidebar-item-label">Partners</span>
+    </a>
+    
+    <div class="sidebar-divider"></div>
+    
+    <a href="#" class="sidebar-item" onclick="openSettings()">
+      <i class="fas fa-cog"></i>
+      <span class="sidebar-item-label">Settings</span>
+    </a>
+    <a href="https://discord.gg/WzEdPeCw" target="_blank" class="sidebar-item">
+      <i class="fab fa-discord"></i>
+      <span class="sidebar-item-label">Discord</span>
+    </a>
+  </div>
+
+  <!-- Particles Background -->
+  <div id="particles-js"></div>
+  <canvas id="waves-bg" class="fixed inset-0 w-full h-full z-[-1] hidden"></canvas>
+  <canvas id="stars-bg" class="fixed inset-0 w-full h-full z-[-1] hidden"></canvas>
+  <canvas id="matrix-bg" class="fixed inset-0 w-full h-full z-[-1] hidden"></canvas>
+  <canvas id="bubbles-bg" class="fixed inset-0 w-full h-full z-[-1] hidden"></canvas>
+  
+  <!-- Welcome Modal -->
+  <div id="welcome-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 
+    text-center transition-all duration-300 bg-black/50 backdrop-blur-lg" style="display: none;">
+    <div class="bg-slate-800/90 backdrop-blur rounded-2xl p-8 max-w-md w-full shadow-2xl border border-indigo-500/20">
+      <h2 id="time-greeting" class="text-2xl font-bold text-white mb-4 space-glow">Welcome</h2>
+      <p class="text-gray-300 mb-6">We're excited to have you! What's your name?</p>
+      <input 
+        type="text" 
+        id="name-input" 
+        placeholder="Enter your name" 
+        class="w-full px-4 py-2 rounded-lg bg-slate-700/50 backdrop-blur text-white mb-4 
+        border border-indigo-500/20 focus:border-indigo-500/50 focus:outline-none"
+        maxlength="20"
+      >
+      <button 
+        onclick="submitName()" 
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition duration-300 ease-in-out"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="#" class="mobile-nav-item" onclick="openCategory('games')">
+      <i class="fas fa-gamepad"></i>
+      <span class="text-xs">Games</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openCategory('ai')">
+      <i class="fas fa-robot"></i>
+      <span class="text-xs">AI</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openCategory('proxy')">
+      <i class="fas fa-globe"></i>
+      <span class="text-xs">Proxy</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openCategory('movies')">
+      <i class="fas fa-film"></i>
+      <span class="text-xs">Movies</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openSettings()">
+      <i class="fas fa-cog"></i>
+      <span class="text-xs">Settings</span>
+    </a>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-[99] hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-lg"></div>
+    <div class="relative z-10 w-full h-full flex">
+      <!-- Settings Tabs Sidebar -->
+      <div class="w-64 h-full bg-slate-900/90 border-r border-indigo-500/20 p-4">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-2xl font-bold text-white space-glow">Settings</h2>
+          <button onclick="closeSettings()" class="text-gray-400 hover:text-white transition-colors duration-300">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="space-y-2">
+          <button onclick="switchSettingsTab('appearance')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-paint-brush w-5"></i>
+            <span>Appearance</span>
+          </button>
+          <button onclick="switchSettingsTab('proxy')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-globe w-5"></i>
+            <span>Proxy & Browser</span>
+          </button>
+          <button onclick="switchSettingsTab('cloaking')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-mask w-5"></i>
+            <span>Tab Cloaking</span>
+          </button>
+          <button onclick="switchSettingsTab('security')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-shield-alt w-5"></i>
+            <span>Security</span>
+          </button>
+          <button onclick="switchSettingsTab('about')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-info-circle w-5"></i>
+            <span>About</span>
+          </button>
+          <button onclick="switchSettingsTab('lab')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-flask w-5"></i>
+            <span>Lab</span>
+          </button>
+          <button onclick="switchSettingsTab('achievements')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 text-gray-300 hover:bg-indigo-500/10 hover:text-white transition-all duration-300">
+            <i class="fas fa-trophy w-5"></i>
+            <span>Achievements</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Settings Content -->
+      <div class="flex-1 h-full overflow-y-auto">
+        <!-- Appearance Tab -->
+        <div id="appearance-tab" class="settings-tab active p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">Appearance</h3>
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Themes</h4>
+              <div class="grid grid-cols-3 gap-4">
+                <button class="theme-btn bg-gradient-to-br from-slate-900 to-slate-800 h-20 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300" data-theme="default"></button>
+                <button class="theme-btn bg-gradient-to-br from-purple-900 to-purple-800 h-20 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300" data-theme="purple"></button>
+                <button class="theme-btn bg-gradient-to-br from-blue-900 to-blue-800 h-20 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300" data-theme="blue"></button>
+                <button class="theme-btn bg-gradient-to-br from-emerald-900 to-emerald-800 h-20 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300" data-theme="emerald"></button>
+                <button class="theme-btn bg-gradient-to-br from-rose-900 to-rose-800 h-20 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300" data-theme="rose"></button>
+                <button class="theme-btn bg-gradient-to-br from-amber-900 to-amber-800 h-20 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300" data-theme="amber"></button>
+              </div>
+            </div>
+
+            <div class="w-8 h-[1px] bg-indigo-500/30 my-6"></div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Animated Background</h4>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <button 
+                  class="bg-card relative h-24 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 overflow-hidden group"
+                  data-background="particles"
+                  onclick="setBackground('particles')"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-indigo-900/20"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <i class="fas fa-atom text-2xl text-indigo-400 mb-2 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-sm text-white">Particles</span>
+                  </div>
+                </button>
+
+                <button 
+                  class="bg-card relative h-24 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 overflow-hidden group"
+                  data-background="waves"
+                  onclick="setBackground('waves')"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-blue-900/20"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <i class="fas fa-water text-2xl text-blue-400 mb-2 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-sm text-white">Waves</span>
+                  </div>
+                </button>
+
+                <button 
+                  class="bg-card relative h-24 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 overflow-hidden group"
+                  data-background="stars"
+                  onclick="setBackground('stars')"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-purple-900/20"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <i class="fas fa-stars text-2xl text-purple-400 mb-2 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-sm text-white">Stars</span>
+                  </div>
+                </button>
+
+                <button 
+                  class="bg-card relative h-24 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 overflow-hidden group"
+                  data-background="matrix"
+                  onclick="setBackground('matrix')"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-br from-green-600/20 to-green-900/20"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <i class="fas fa-terminal text-2xl text-green-400 mb-2 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-sm text-white">Matrix</span>
+                  </div>
+                </button>
+
+                <button 
+                  class="bg-card relative h-24 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 overflow-hidden group"
+                  data-background="bubbles"
+                  onclick="setBackground('bubbles')"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-br from-cyan-600/20 to-cyan-900/20"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <i class="fas fa-circle text-2xl text-cyan-400 mb-2 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-sm text-white">Bubbles</span>
+                  </div>
+                </button>
+
+                <button 
+                  class="bg-card relative h-24 rounded-xl border border-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 overflow-hidden group"
+                  data-background="none"
+                  onclick="setBackground('none')"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-br from-slate-600/20 to-slate-900/20"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <i class="fas fa-ban text-2xl text-gray-400 mb-2 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-sm text-white">None</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="w-8 h-[1px] bg-indigo-500/30 my-6"></div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Font Size</h4>
+              <div class="flex flex-col space-y-4">
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-300">Text Size: <span id="font-size-display">16px</span></span>
+                  <button onclick="resetFontSize()" class="px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-lg hover:bg-indigo-500/30 transition-all duration-300">
+                    <i class="fas fa-redo"></i>
+                  </button>
+                </div>
+                <input 
+                  type="range" 
+                  id="font-size-slider" 
+                  min="12" 
+                  max="20" 
+                  value="16" 
+                  class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+                  oninput="updateFontSize(this.value)"
+                >
+                <div class="flex justify-between text-gray-400 text-sm">
+                  <span>Small</span>
+                  <span>Default</span>
+                  <span>Large</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Particles Effect</h4>
+              <div class="flex flex-col space-y-4">
+                <label class="flex items-center space-x-3 cursor-pointer toggle-checkbox">
+                  <input 
+                    type="checkbox" 
+                    id="particles-toggle" 
+                    class="hidden"
+                    onchange="toggleParticles(this.checked)"
+                  >
+                  <i class="fas fa-check checkmark text-xl"></i>
+                </label>
+                <div class="space-y-2" id="particles-settings" style="display: none;">
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-300">Particles Amount</span>
+                    <input 
+                      type="range" 
+                      id="particles-amount" 
+                      min="20" 
+                      max="200" 
+                      value="100" 
+                      class="w-1/2 h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+                      oninput="updateParticlesAmount(this.value)"
+                    >
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-300">Particles Speed</span>
+                    <input 
+                      type="range" 
+                      id="particles-speed" 
+                      min="1" 
+                      max="5" 
+                      value="2" 
+                      class="w-1/2 h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+                      oninput="updateParticlesSpeed(this.value)"
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Font Settings</h4>
+              <select 
+                id="font-select" 
+                class="w-full bg-slate-800/50 backdrop-blur text-white rounded-xl px-4 py-3 border border-indigo-500/20"
+                onchange="changeFont(this.value)"
+              >
+                <option value="Inter">Inter (Default)</option>
+                <option value="Roboto">Roboto</option>
+                <option value="Open Sans">Open Sans</option>
+                <option value="Montserrat">Montserrat</option>
+                <option value="Poppins">Poppins</option>
+              </select>
+            </div>
+
+            <div class="w-8 h-[1px] bg-indigo-500/30 my-6"></div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Virtual Pet</h4>
+              <div class="flex flex-col space-y-4">
+                <label class="flex items-center space-x-3 cursor-pointer toggle-checkbox">
+                  <input 
+                    type="checkbox" 
+                    id="pet-toggle" 
+                    class="hidden"
+                    onchange="togglePet(this.checked)"
+                  >
+                  <i class="fas fa-check checkmark text-xl"></i>
+                </label>
+                <p class="text-gray-400 text-sm">Show/hide the virtual pet that wanders around your screen</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Music Player</h4>
+              <div class="flex flex-col space-y-4">
+                <label class="flex items-center space-x-3 cursor-pointer toggle-checkbox">
+                  <input 
+                    type="checkbox" 
+                    id="music-player-toggle" 
+                    class="hidden"
+                    checked
+                    onchange="toggleMusicPlayer(this.checked)"
+                  >
+                  <i class="fas fa-check checkmark text-xl"></i>
+                </label>
+                <p class="text-gray-400 text-sm">Show/hide the floating music player</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proxy Tab -->
+        <div id="proxy-tab" class="settings-tab hidden p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">Proxy & Browser Settings</h3>
+          <div class="space-y-6">
+            <div class="bg-slate-800/30 rounded-xl border border-indigo-500/20 p-6">
+              <h4 class="text-lg font-medium text-white mb-4">Search Engine</h4>
+              <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                  <select 
+                    id="search-engine-select" 
+                    class="w-full bg-slate-800/50 backdrop-blur text-white rounded-xl px-4 py-3 border border-indigo-500/20"
+                    onchange="changeSearchEngine(this.value)"
+                  >
+                    <option value="duckduckgo" selected>DuckDuckGo (Default)</option>
+                    <option value="bing">Bing</option>
+                    <option value="yahoo">Yahoo</option>
+                  </select>
+                </div>
+                <p class="text-sm text-gray-400">Select your preferred search engine for proxy searches</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-800/30 rounded-xl border border-indigo-500/20 p-6">
+              <h4 class="text-lg font-medium text-white mb-4">Proxy Performance</h4>
+              <div class="space-y-4">
+                <label class="flex items-center space-x-3 cursor-pointer">
+                  <div class="toggle-checkbox">
+                    <input 
+                      type="checkbox" 
+                      id="!proxy-preload" 
+                      class="hidden"
+                      onchange="toggleProxyPreload(this.checked)"
+                    >
+                    <i class="fas fa-check checkmark text-xl"></i>
+                  </div>
+                  <div>
+                    <p class="text-white">Preload Popular Sites</p>
+                    <p class="text-sm text-gray-400">Improves loading speed but uses more memory</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="bg-slate-800/30 rounded-xl border border-indigo-500/20 p-6">
+              <h4 class="text-lg font-medium text-white mb-4">Browser Behavior</h4>
+              <div class="space-y-4">
+                <label class="flex items-center space-x-3 cursor-pointer">
+                  <div class="toggle-checkbox">
+                    <input 
+                      type="checkbox" 
+                      id="!always-new-tab" 
+                      class="hidden"
+                      onchange="toggleAlwaysNewTab(this.checked)"
+                    >
+                    <i class="fas fa-check checkmark text-xl"></i>
+                  </div>
+                  <div>
+                    <p class="text-white">Always Open in New Tab</p>
+                    <p class="text-sm text-gray-400">Open proxy links in new tabs by default</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloaking Tab -->
+        <div id="cloaking-tab" class="settings-tab hidden p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">Tab Cloaking</h3>
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Tab Appearance</h4>
+              <select id="tab-cloak" class="w-full bg-slate-800/50 backdrop-blur text-white rounded-xl px-4 py-3 border border-indigo-500/20">
+                <option value="default">Default</option>
+                <option value="google">Google</option>
+                <option value="drive">Google Drive</option>
+                <option value="docs">Google Docs</option>
+                <option value="classroom">Google Classroom</option>
+                <option value="canvas">Canvas</option>
+                <option value="zoom">Zoom</option>
+              </select>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Custom Tab</h4>
+              <div class="space-y-4">
+                <input type="text" id="custom-title" placeholder="Custom title" class="w-full bg-slate-800/50 backdrop-blur text-white rounded-xl px-4 py-3 border border-indigo-500/20">
+                <input type="text" id="custom-icon" placeholder="Custom favicon URL" class="w-full bg-slate-800/50 backdrop-blur text-white rounded-xl px-4 py-3 border border-indigo-500/20">
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">about:blank Cloaking</h4>
+              <button id="about-blank" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center space-x-2">
+                <i class="fas fa-external-link-alt"></i>
+                <span>Open in about:blank</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Tab -->
+        <div id="security-tab" class="settings-tab hidden p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">Security</h3>
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Panic Key</h4>
+              <div class="flex items-center space-x-4">
+                <div class="relative flex-1">
+                  <input type="text" id="panic-key" placeholder="Press a key" 
+                    class="w-full px-12 py-4 rounded-xl bg-slate-800/50 backdrop-blur text-white 
+                    border border-indigo-500/20 focus:border-indigo-500/50 focus:outline-none
+                    placeholder-gray-400"
+                  >
+                  <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <i class="fas fa-keyboard"></i>
+                  </div>
+                </div>
+                <button id="clear-panic" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 p-3 rounded-xl transition-all duration-300">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Panic URL</h4>
+              <select class="w-full bg-slate-800/50 backdrop-blur text-white rounded-xl px-4 py-3 border border-indigo-500/20">
+                <option value="classroom">Google Classroom</option>
+                <option value="drive">Google Drive</option>
+                <option value="canvas">Canvas</option>
+                <option value="home">Home Page</option>
+              </select>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Auto-Clear History</h4>
+              <label class="flex items-center space-x-3 cursor-pointer toggle-checkbox">
+                <input 
+                  type="checkbox" 
+                  id="auto-clear-history" 
+                  class="hidden"
+                  onchange="toggleAutoClearHistory(this.checked)"
+                >
+                <i class="fas fa-check checkmark text-xl"></i>
+              </label>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Local Data</h4>
+              <button class="w-full bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center space-x-2">
+                <i class="fas fa-trash-alt"></i>
+                <span>Clear All Local Data</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about-tab" class="settings-tab hidden p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">About</h3>
+          <div class="space-y-6">
+            <div class="p-6 bg-slate-800/30 rounded-xl border border-indigo-500/20">
+              <h4 class="text-lg font-medium text-white mb-2">Development Team</h4>
+              <p class="text-gray-300 mb-4">Void was made by one developer: lunerxcurse. All of the source code is available on GitHub. Thank you for choosing Void!</p>
+              <a href="https://discord.gg/WzEdPeCw" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                <i class="fab fa-discord"></i>
+                <span>To join our Discord for updates, uptimes, and links, click here.</span>
+              </a>
+              <div class="space-y-2 mt-4">
+                <h5 class="text-md font-medium text-white mb-2">Connect with me:</h5>
+                <a href="https://www.roblox.com/users/4819145/profile" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                  <i class="fab fa-roblox"></i>
+                  <span>Roblox Profile</span>
+                </a>
+                <a href="http://discord.com/users/1395993370245206129" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                  <i class="fab fa-discord"></i>
+                  <span>Discord Profile</span>
+                </a>
+                <a href="https://github.com/lunerxcurse" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                  <i class="fab fa-github"></i>
+                  <span>GitHub Profile</span>
+                </a>
+                <a href="https://profilepage-com.pages.dev/" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                  <i class="fas fa-code-branch"></i>
+                  <span>My Other Projects</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-6 bg-slate-800/30 rounded-xl border border-indigo-500/20">
+              <h4 class="text-lg font-medium text-white mb-2">Version Information</h4>
+              <p class="text-gray-300">Version: 1.1.1</p>
+              <p class="text-gray-300">Build: 2024.03</p>
+              <p class="text-gray-300">Last Updated: March 2024</p>
+              <p class="text-gray-300 mt-2 font-semibold text-indigo-300">Major UI Overhaul: Significant interface redesign and improvements</p>
+            </div>
+
+            <div class="p-6 bg-slate-800/30 rounded-xl border border-indigo-500/20">
+              <h4 class="text-lg font-medium text-white mb-2">Credits</h4>
+              <p class="text-gray-300">Created by me</p>
+              <p class="text-gray-300">Powered by Ultraviolet</p>
+            </div>
+
+            <div class="p-6 bg-slate-800/30 rounded-xl border border-indigo-500/20">
+              <h4 class="text-lg font-medium text-white mb-2">Support</h4>
+              <p class="text-gray-300 mb-4">If you have any issues while using Void please report them on our GitHub. We will try to fix them as soon as possible.</p>
+              <p class="text-gray-300 mb-4">If you have any suggestions you can post them in our Discord.</p>
+              <div class="space-y-2">
+                <a href="https://github.com/BrianSubirat/Void---A-Unblocked-Proxy" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                  <i class="fab fa-github"></i>
+                  <span>Report Issues on GitHub</span>
+                </a>
+                <a href="https://discord.gg/WzEdPeCw" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center space-x-2">
+                  <i class="fab fa-discord"></i>
+                  <span>Share Suggestions on Discord</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-6 bg-slate-800/30 rounded-xl border border-indigo-500/20">
+              <h4 class="text-lg font-medium text-white mb-2">System Status</h4>
+              <div class="space-y-2">
+                <div class="flex justify-between">
+                  <span class="text-gray-300">Server Status</span>
+                  <span class="text-green-400">Online</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-300">Proxy Service</span>
+                  <span class="text-green-400">Operational</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab Tab -->
+        <div id="lab-tab" class="settings-tab hidden p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">Experimental Features</h3>
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Beta Features</h4>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center bg-slate-800/30 p-4 rounded-xl border border-indigo-500/20">
+                  <div>
+                    <h5 class="text-white font-medium">Performance Mode</h5>
+                    <p class="text-gray-400 text-sm">Optimize UI for low-end devices</p>
+                  </div>
+                  <label class="flex items-center space-x-3 cursor-pointer toggle-checkbox">
+                    <input 
+                      type="checkbox" 
+                      id="performance-mode" 
+                      class="hidden"
+                      onchange="togglePerformanceMode(this.checked)"
+                    >
+                    <i class="fas fa-check checkmark text-xl"></i>
+                  </label>
+                </div>
+
+                <div class="flex justify-between items-center bg-slate-800/30 p-4 rounded-xl border border-indigo-500/20">
+                  <div>
+                    <h5 class="text-white font-medium">Dark Reader Compatibility</h5>
+                    <p class="text-gray-400 text-sm">Improve theme compatibility with browser extensions</p>
+                  </div>
+                  <label class="flex items-center space-x-3 cursor-pointer toggle-checkbox">
+                    <input 
+                      type="checkbox" 
+                      id="dark-reader-compat" 
+                      class="hidden"
+                      onchange="toggleDarkReaderCompat(this.checked)"
+                    >
+                    <i class="fas fa-check checkmark text-xl"></i>
+                  </label>
+                </div>
+
+                <div class="flex justify-between items-center bg-slate-800/30 p-4 rounded-xl border border-indigo-500/20">
+                  <div>
+                    <h5 class="text-white font-medium">Advanced Proxy Settings</h5>
+                    <p class="text-gray-400 text-sm">Experimental proxy configuration options</p>
+                  </div>
+                  <button 
+                    onclick="openAdvancedProxySettings()" 
+                    class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 px-4 py-2 rounded-lg"
+                  >
+                    Configure
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-8 h-[1px] bg-indigo-500/30 my-6"></div>
+
+            <div>
+              <h4 class="text-lg font-medium text-white mb-4">Feedback & Reporting</h4>
+              <div class="space-y-4">
+                <button 
+                  onclick="openBugReportModal()" 
+                  class="w-full bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center space-x-2"
+                >
+                  <i class="fas fa-bug"></i>
+                  <span>Report a Bug</span>
+                </button>
+                <button 
+                  onclick="shareFeatureIdea()" 
+                  class="w-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center space-x-2"
+                >
+                  <i class="fas fa-lightbulb"></i>
+                  <span>Share Feature Idea</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Tab -->
+        <div id="achievements-tab" class="settings-tab hidden p-8">
+          <h3 class="text-2xl font-semibold text-white mb-6 space-glow">Achievements</h3>
+          <div class="mb-6 bg-slate-800/30 rounded-xl border border-indigo-500/20 p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-lg font-medium text-white">Your Progress</h4>
+                <p class="text-sm text-gray-400">Keep exploring to unlock more achievements!</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-indigo-400" id="achievements-completed">0/10</p>
+                <p class="text-sm text-gray-400">Achievements</p>
+              </div>
+            </div>
+          </div>
+          <div class="achievements-grid grid gap-4">
+            <!-- Achievements will be populated here by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Update/Notification Button -->
+  <div id="update-notification-btn" 
+    class="fixed bottom-4 right-4 bg-indigo-600 hover:bg-indigo-700 text-white 
+    rounded-full flex items-center justify-center shadow-2xl 
+    transition-all duration-300 ease-in-out transform hover:scale-110 
+    hover:rotate-6 z-50 cursor-pointer"
+    onclick="openUpdateNotification()"
+    style="display: block;">
+    <i class="fas fa-bell text-lg"></i>
+    <span id="update-dot" class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 
+    rounded-full text-xs flex items-center justify-center text-white font-bold"></span>
+  </div>
+
+  <!-- Update Notification Modal -->
+  <div id="update-notification-modal">
+    <div class="modal-header">
+      <h2>
+        <i class="fas fa-bell"></i>
+        Void Updates
+      </h2>
+      <button onclick="closeUpdateNotification()" class="text-gray-400 hover:text-white">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="modal-content">
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-indigo-600">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <div class="update-details">
+            <h3>Version 1.1.1 Released</h3>
+            <p>Major performance and security improvements</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-indigo-500/20 text-indigo-300">🚀 Core Update</span>
+          <span class="update-tag bg-emerald-500/20 text-emerald-300">Performance</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Enhanced proxy connection stability</li>
+            <li>Reduced memory usage</li>
+            <li>Optimized background animations</li>
+            <li>Improved mobile compatibility</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-emerald-600">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="update-details">
+            <h3>Security Enhancements</h3>
+            <p>Advanced protection technologies</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-emerald-500/20 text-emerald-300">🛡️ Security</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Enhanced XSS protection</li>
+            <li>Improved SSL/TLS handshake</li>
+            <li>Added advanced proxy encryption</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-purple-600">
+            <i class="fas fa-palette"></i>
+          </div>
+          <div class="update-details">
+            <h3>UI/UX Refinements</h3>
+            <p>Smoother and more intuitive design</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-purple-500/20 text-purple-300">💡 Design</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Refined sidebar interactions</li>
+            <li>Enhanced mobile responsiveness</li>
+            <li>More accessible color schemes</li>
+            <li>Smoother transitions</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-blue-600">
+            <i class="fas fa-globe"></i>
+          </div>
+          <div class="update-details">
+            <h3>Proxy Navigation</h3>
+            <p>Advanced browsing capabilities</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-blue-500/20 text-blue-300">🌐 Proxy</span>
+          <span class="update-tag bg-yellow-500/20 text-yellow-300">Beta</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Bookmarks system implemented</li>
+            <li>Multi-search engine support</li>
+            <li>Enhanced URL navigation</li>
+            <li>Improved tab management</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-red-600">
+            <i class="fas fa-bug"></i>
+          </div>
+          <div class="update-details">
+            <h3>Bug Fixes</h3>
+            <p>Resolving reported issues</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-red-500/20 text-red-300">🐛 Fixes</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Fixed mobile layout glitches</li>
+            <li>Resolved proxy connection errors</li>
+            <li>Stabilized widget interactions</li>
+            <li>Corrected achievement tracking</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-cyan-600">
+            <i class="fas fa-palette"></i>
+          </div>
+          <div class="update-details">
+            <h3>Theming System</h3>
+            <p>More customization options</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-cyan-500/20 text-cyan-300">🎨 Themes</span>
+          <span class="update-tag bg-purple-500/20 text-purple-300">Customization</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Added 6 new theme variations</li>
+            <li>Custom background animations</li>
+            <li>Persistent theme settings</li>
+            <li>Dark mode enhancements</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-rose-600">
+            <i class="fas fa-puzzle-piece"></i>
+          </div>
+          <div class="update-details">
+            <h3>Achievement System</h3>
+            <p>Gamify your browsing experience</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-rose-500/20 text-rose-300">🏆 Achievements</span>
+          <span class="update-tag bg-yellow-500/20 text-yellow-300">Gamification</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Introduced 10 unique achievements</li>
+            <li>Reward system for user interactions</li>
+            <li>Progress tracking for each achievement</li>
+            <li>Unlock special features and themes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-cyan-600">
+            <i class="fas fa-th-large"></i>
+          </div>
+          <div class="update-details">
+            <h3>New Apps and Categories</h3>
+            <p>Expanded app selection and proxy options</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-cyan-500/20 text-cyan-300">🌐 Apps</span>
+          <span class="update-tag bg-indigo-500/20 text-indigo-300">New Features</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Added 15+ new apps to the Apps category</li>
+            <li>Improved app search and filtering</li>
+            <li>Enhanced proxy navigation for multiple apps</li>
+            <li>Better categorization of apps</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-header">
+          <div class="update-icon bg-emerald-600">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="update-details">
+            <h3>Store Enhancements</h3>
+            <p>New purchasable features and coin system</p>
+          </div>
+        </div>
+        <div class="update-tags">
+          <span class="update-tag bg-emerald-500/20 text-emerald-300">🛒 Store</span>
+          <span class="update-tag bg-yellow-500/20 text-yellow-300">Economy</span>
+        </div>
+        <div class="update-description">
+          <ul class="text-sm text-gray-400 list-disc pl-4">
+            <li>Implemented coin earning system</li>
+            <li>Added unique purchasable features</li>
+            <li>Introduced virtual pet and sound effects</li>
+            <li>Coin rewards every 8 minutes</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="modal-footer">
+      <a href="https://discord.gg/WzEdPeCw" target="_blank" class="flex items-center">
+        <i class="fab fa-discord"></i>
+        Join Discord
+      </a>
+      <a href="https://github.com/BrianSubirat/Void---A-Unblocked-Proxy" target="_blank" class="flex items-center">
+        <i class="fab fa-github"></i>
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- Tab Cloak Submenu - Move this outside other menus but still inside body -->
+  <div id="tab-cloak-menu" class="fixed hidden bg-slate-800/90 backdrop-blur rounded-lg border border-indigo-500/20 shadow-xl z-[9999] overflow-hidden w-48">
+    <div class="p-2 space-y-1">
+      <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="updateTabCloak('google')">
+        <i class="fab fa-google mr-2"></i>Google
+      </div>
+      <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="updateTabCloak('drive')">
+        <i class="fab fa-google-drive mr-2"></i>Google Drive
+      </div>
+      <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="updateTabCloak('classroom')">
+        <i class="fas fa-school mr-2"></i>Google Classroom
+      </div>
+      <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="updateTabCloak('canvas')">
+        <i class="fas fa-graduation-cap mr-2"></i>Canvas
+      </div>
+      <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="updateTabCloak('zoom')">
+        <i class="fas fa-video mr-2"></i>Zoom
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-4xl w-full px-4 text-center py-8 mt-20 md:mt-32 main-content">
+    <div class="flex flex-col items-center justify-center space-y-4">
+      <div class="flex flex-col items-center">
+        <img src="/potato-chips.gif" alt="Potato Chips GIF" class="w-16 h-16 object-cover mb-2">
+        <h1 class="typing-text text-4xl font-bold text-white space-glow mb-4" id="typing-text"></h1>
+        
+        <!-- Add system info display -->
+        <div class="flex items-center gap-6 mb-4 text-sm">
+          <div id="battery-info" class="text-gray-300"></div>
+          <div id="ping-info" class="text-gray-300"></div>
+        </div>
+      </div>
+      <h2 class="text-2xl text-indigo-300 space-glow"></h2>
+      <p class="text-xl text-indigo-400 space-glow">Start your unblocking journey today!</p>
+    </div>
+    
+    <div id="personalized-greeting" class="mt-8 text-center">
+      <h3 id="time-greeting-display" class="text-xl text-indigo-400 space-glow"></h3>
+      <p class="text-sm text-indigo-300 mt-2">Explore the infinite possibilities</p>
+    </div>
+    <div class="absolute top-4 right-4 bg-indigo-600/20 text-indigo-300 px-3 py-1 rounded-full border border-indigo-500/20 text-sm font-semibold">
+      BETA
+    </div>
+  </div>
+
+  <!-- Widgets Container -->
+  <div id="widgets-container"></div>
+
+  <!-- Widget Templates -->
+  <template id="calendar-widget-template">
+    <div class="widget calendar-widget bg-slate-800/90 backdrop-blur rounded-xl p-4 shadow-2xl border border-indigo-500/20 cursor-move" style="width: 300px;">
+      <div class="widget-header flex justify-between items-center mb-4">
+        <h3 class="text-white font-semibold">Calendar</h3>
+        <button class="text-gray-400 hover:text-white" onclick="removeWidget(this.closest('.widget'))">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="calendar-content">
+        <div class="month-header flex justify-between items-center mb-4">
+          <button class="text-indigo-400 hover:text-indigo-300" onclick="changeMonth(-1, this)">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <h4 class="text-white month-display"></h4>
+          <button class="text-indigo-400 hover:text-indigo-300" onclick="changeMonth(1, this)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="calendar-grid grid grid-cols-7 gap-1">
+          <!-- Days will be populated by JS -->
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="weather-widget-template">
+    <div class="widget weather-widget bg-slate-800/90 backdrop-blur rounded-xl p-4 shadow-2xl border border-indigo-500/20 cursor-move" style="width: 300px;">
+      <div class="widget-header flex justify-between items-center mb-4">
+        <h3 class="text-white font-semibold">Weather</h3>
+        <button class="text-gray-400 hover:text-white" onclick="removeWidget(this.closest('.widget'))">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="weather-content text-center">
+        <div class="weather-location text-indigo-300 mb-2">Loading...</div>
+        <div class="weather-temp text-3xl text-white mb-2">--°C</div>
+        <div class="weather-desc text-gray-300">
+          <i class="fas fa-cloud"></i>
+          <span>Updating...</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="timer-widget-template">
+    <div class="widget timer-widget bg-slate-800/90 backdrop-blur rounded-xl p-4 shadow-2xl border border-indigo-500/20 cursor-move" style="width: 300px;">
+      <div class="widget-header flex justify-between items-center mb-4">
+        <h3 class="text-white font-semibold">Timer</h3>
+        <button class="text-gray-400 hover:text-white" onclick="removeWidget(this.closest('.widget'))">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="timer-content text-center">
+        <div class="timer-display text-4xl text-white mb-4">00:00:00</div>
+        <div class="timer-controls flex justify-center gap-4">
+          <button class="start-timer bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 px-4 py-2 rounded-lg">
+            <i class="fas fa-play"></i>
+          </button>
+          <button id="pause-timer" class="pause-timer bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 px-4 py-2 rounded-lg" disabled>
+            <i class="fas fa-pause"></i>
+          </button>
+          <button class="reset-timer bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 px-4 py-2 rounded-lg">
+            <i class="fas fa-redo"></i>
+          </button>
+        </div>
+        <div class="timer-input mt-4">
+          <input type="number" placeholder="Minutes" class="bg-slate-700/50 text-white px-3 py-2 rounded-lg w-20 text-center">
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Context Menu -->
+  <div id="context-menu" class="fixed hidden bg-slate-800/90 backdrop-blur rounded-lg border border-indigo-500/20 shadow-xl z-50 overflow-hidden w-48">
+    <div class="p-2 space-y-1">
+      <div class="context-menu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="openInAboutBlank()">
+        <i class="fas fa-external-link-alt mr-2"></i>
+        <span>About:blank Cloak</span>
+      </div>
+
+      <div class="context-menu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="showTabCloakMenu()">
+        <i class="fas fa-mask mr-2"></i>
+        <span>Tab Cloak</span>
+      </div>
+
+      <div class="context-menu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="openSettings()">
+        <i class="fas fa-cog mr-2"></i>
+        <span>View All Settings</span>
+      </div>
+
+      <div class="h-[1px] bg-indigo-500/20 my-1"></div>
+
+      <!-- Move widgets to bottom -->
+      <div class="widget-parent">
+        <div class="context-menu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer flex items-center">
+          <i class="fas fa-plus mr-2"></i>
+          <span class="font-medium">Add Widget</span>
+        </div>
+        
+        <div class="widget-submenu hidden pl-4 space-y-1">
+          <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="addWidget('calendar')">
+            <i class="far fa-calendar mr-2"></i>Calendar
+          </div>
+          <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="addWidget('weather')">
+            <i class="fas fa-cloud mr-2"></i>Weather
+          </div>
+          <div class="submenu-item hover:bg-indigo-500/20 text-white px-4 py-2 rounded-lg cursor-pointer" onclick="addWidget('timer')">
+            <i class="fas fa-clock mr-2"></i>Timer
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Panel -->
+  <div id="side-panel" class="side-panel">
+    <button id="close-panel" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-white z-50" onclick="closeSidePanel()">
+      <i class="fas fa-times"></i>
+    </button>
+    <iframe id="panel-iframe" class="w-full h-full"></iframe>
+  </div>
+
+  <div class="relative z-50">
+    <button onclick="toggleToolbarMenu()" class="text-gray-300 hover:text-white px-2">
+      <i class="fas fa-ellipsis-v"></i>
+    </button>
+    
+    <div id="toolbar-menu" class="hidden">
+      <div class="py-2">
+        <button onclick="proxyCopyUrl()" class="w-full text-left px-4 py-2 text-gray-300 hover:bg-indigo-500/20 hover:text-white flex items-center">
+          <i class="fas fa-copy w-5"></i>
+          <span>Copy URL</span>
+        </button>
+        <button onclick="proxyToggleFullscreen()" class="w-full text-left px-4 py-2 text-gray-300 hover:bg-indigo-500/20 hover:text-white flex items-center">
+          <i class="fas fa-expand w-5"></i>
+          <span>Fullscreen</span>
+        </button>
+        <button onclick="proxyToggleToolbar()" class="w-full text-left px-4 py-2 text-gray-300 hover:bg-indigo-500/20 hover:text-white flex items-center">
+          <i class="fas fa-eye-slash w-5"></i>
+          <span>Hide Toolbar</span>
+        </button>
+        <button onclick="proxyToggleBookmark()" class="w-full text-left px-4 py-2 text-gray-300 hover:bg-indigo-500/20 hover:text-white flex items-center">
+          <i class="fas fa-bookmark w-5"></i>
+          <span>Bookmark</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ensure __uv$config is defined before any proxy functions
+    if (typeof __uv$config === 'undefined') {
+      // Fallback configuration if not loaded
+      self.__uv$config = {
+        prefix: '/service/',
+        bare: '/bare/',
+        encodeUrl: (url) => {
+          // Simple URL encoding fallback
+          return encodeURIComponent(url);
+        },
+        decodeUrl: (url) => {
+          // Simple URL decoding fallback
+          return decodeURIComponent(url);
+        },
+        handler: '/uv/uv.handler.js',
+        bundle: '/uv/uv.bundle.js',
+        config: '/uv/uv.config.js',
+        sw: '/uv/uv.sw.js',
+      };
+    }
+
+    function proxyApp(url) {
+      // Instead of using window.open(), we'll use the side panel iframe
+      const sidePanel = document.getElementById('side-panel');
+      const updateNotificationBtn = document.getElementById('update-notification-btn');
+      
+      sidePanel.innerHTML = `
+        <button id="close-panel" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-white z-50" onclick="closeSidePanel()">
+          <i class="fas fa-times"></i>
+        </button>
+        <iframe 
+          id="app-iframe" 
+          src="${url}" 
+          class="w-full h-full border-none"
+        ></iframe>
+      `;
+      
+      sidePanel.classList.add('active');
+      updateNotificationBtn.style.display = 'none';
+    }
+  </script>
+
+  <script>
+    function openCategory(category) {
+      const sidePanel = document.getElementById('side-panel');
+      const updateNotificationBtn = document.getElementById('update-notification-btn');
+      
+      if (category === 'music') {
+        // Music category handling
+        sidePanel.innerHTML = `
+          <button id="close-panel" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-white z-50" onclick="closeSidePanel()">
+            <i class="fas fa-times"></i>
+          </button>
+          <iframe 
+            id="music-player-iframe" 
+            src="https://lumabeats-com.pages.dev"
+            class="w-full h-full border-none"
+          ></iframe>
+        `;
+        
+        sidePanel.classList.add('active');
+        updateNotificationBtn.style.display = 'none';
+      } else {
+        let url = '';
+        switch(category) {
+          case 'games':
+            url = 'https://gamehub-com.pages.dev/';
+            break;
+          case 'ai':
+            url = 'http://gemini.google.com/';
+            break; 
+          case 'movies':
+            url = '/movie.html';
+            break;
+          case 'terminal':
+            url = 'https://school-terminal-com.pages.dev/';
+            break;
+        }
+
+        if (url) {
+          sidePanel.innerHTML = `
+            <button id="close-panel" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-white z-50" onclick="closeSidePanel()">
+              <i class="fas fa-times"></i>
+            </button>
+            <iframe 
+              id="category-iframe" 
+              src="${url}" 
+              class="w-full h-full border-none"
+            ></iframe>
+          `;
+          sidePanel.classList.add('active');
+          updateNotificationBtn.style.display = 'none';
+        }
+      }
+    }
+
+    function closeSidePanel() {
+      const sidePanel = document.getElementById('side-panel');
+      const updateNotificationBtn = document.getElementById('update-notification-btn');
+      
+      sidePanel.classList.remove('active');
+      updateNotificationBtn.style.display = 'block';
+    }
+
+    function updateFontSize(size) {
+      document.documentElement.style.fontSize = size + 'px';
+      document.getElementById('font-size-display').textContent = size + 'px';
+      localStorage.setItem('fontSize', size);
+    }
+
+    function resetFontSize() {
+      const defaultSize = 16;
+      document.getElementById('font-size-slider').value = defaultSize;
+      updateFontSize(defaultSize);
+    }
+
+    function toggleParticles(enabled) {
+      const particlesEl = document.getElementById('particles-js');
+      const particlesSettings = document.getElementById('particles-settings');
+      
+      if (enabled) {
+        particlesEl.style.display = 'block';
+        particlesSettings.style.display = 'block';
+        initParticles();
+      } else {
+        particlesEl.style.display = 'none';
+        particlesSettings.style.display = 'none';
+      }
+      
+      localStorage.setItem('particlesEnabled', enabled);
+    }
+
+    function updateParticlesAmount(amount) {
+      if (window.pJSDom && window.pJSDom[0]) {
+        window.pJSDom[0].pJS.particles.number.value = parseInt(amount);
+        window.pJSDom[0].pJS.fn.particlesRefresh();
+      }
+      localStorage.setItem('particlesAmount', amount);
+    }
+
+    function updateParticlesSpeed(speed) {
+      if (window.pJSDom && window.pJSDom[0]) {
+        window.pJSDom[0].pJS.particles.move.speed = parseInt(speed);
+      }
+      localStorage.setItem('particlesSpeed', speed);
+    }
+
+    function initParticles() {
+      particlesJS('particles-js', {
+        particles: {
+          number: { value: 100, density: { enable: true, value_area: 800 } },
+          color: { value: '#6366f1' },
+          shape: { 
+            type: 'circle',
+            stroke: { width: 0, color: '#000000' },
+          },
+          opacity: { 
+            value: 0.5, 
+            random: true,
+            anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false }
+          },
+          size: {
+            value: 3,
+            random: true,
+            anim: { enable: true, speed: 2, size_min: 0.1, sync: false }
+          },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: '#6366f1',
+            opacity: 0.4,
+            width: 1
+          },
+          move: {
+            enable: true,
+            speed: 2,
+            direction: 'none',
+            random: true,
+            straight: false,
+            out_mode: 'out',
+            bounce: false,
+            attract: { enable: true, rotateX: 600, rotateY: 1200 }
+          }
+        },
+        interactivity: {
+          detect_on: 'canvas',
+          events: {
+            onhover: { enable: true, mode: 'repulse' },
+            onclick: { enable: true, mode: 'push' },
+            resize: true
+          },
+          modes: {
+            repulse: { distance: 100, duration: 0.4 },
+            push: { particles_nb: 4 }
+          }
+        },
+        retina_detect: true
+      });
+    }
+
+    function getTimeGreeting() {
+      const hour = new Date().getHours();
+      let greeting = '';
+      let motivationalText = "You've got this!";
+  
+      if (hour < 12) {
+        greeting = 'Good morning';
+        motivationalText = "Start your day strong!";
+      } else if (hour < 18) {
+        greeting = 'Good afternoon';
+        motivationalText = "Keep pushing forward!";
+      } else {
+        greeting = 'Good evening';
+        motivationalText = "Wind down and recharge!";
+      }
+  
+      document.getElementById('time-greeting').textContent = greeting;
+      
+      const personalizedGreeting = document.getElementById('time-greeting-display');
+      const savedName = localStorage.getItem('userName');
+      
+      if (savedName) {
+        personalizedGreeting.textContent = `${greeting}, ${savedName}`;
+      } else {
+        personalizedGreeting.textContent = greeting;
+      }
+  
+      document.querySelector('#personalized-greeting p').textContent = motivationalText;
+      
+      return greeting;
+    }
+
+    function openSettings() {
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function switchSettingsTab(tabName) {
+      document.querySelectorAll('.settings-tab').forEach(tab => {
+        tab.classList.add('hidden');
+      });
+      
+      document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+      
+      document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-500/10', 'text-white');
+      });
+      
+      event.currentTarget.classList.add('bg-indigo-500/10', 'text-white');
+    }
+
+    function submitName() {
+      const nameInput = document.getElementById('name-input');
+      const welcomeModal = document.getElementById('welcome-modal');
+
+      if (!nameInput || !welcomeModal) {
+        console.warn('Required elements for name submission not found');
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      
+      if (name) {
+        localStorage.setItem('userName', name);
+        
+        welcomeModal.style.opacity = '0';
+        
+        setTimeout(() => {
+          welcomeModal.style.display = 'none';
+        }, 300);
+        
+        getTimeGreeting();
+      } else {
+        nameInput.classList.add('shake');
+        setTimeout(() => nameInput.classList.remove('shake'), 500);
+      }
+    }
+
+    function searchApps() {
+      const searchInput = document.getElementById('app-search-input');
+      if (!searchInput) return;
+      
+      const query = searchInput.value.trim().toLowerCase();
+      const appGrid = document.getElementById('app-grid');
+      if (!appGrid) return;
+      
+      const apps = appGrid.getElementsByClassName('app-card');
+      let visibleAppsCount = 0;
+      
+      Array.from(apps).forEach(app => {
+        const appName = app.querySelector('.app-name')?.textContent.toLowerCase() || '';
+        const appCategory = app.querySelector('.text-xs')?.textContent.toLowerCase() || '';
+        
+        if (appName.includes(query) || appCategory.includes(query)) {
+          app.style.display = 'flex';
+          visibleAppsCount++;
+        } else {
+          app.style.display = 'none';
+        }
+      });
+
+      // Remove existing no results message if it exists
+      const existingMessage = document.getElementById('no-results-message');
+      if (existingMessage) {
+        existingMessage.remove();
+      }
+
+      // Show no results message if needed
+      if (visibleAppsCount === 0 && query !== '') {
+        const message = document.createElement('div');
+        message.id = 'no-results-message';
+        message.className = 'col-span-full text-center py-8 text-gray-400';
+        message.innerHTML = `
+          <i class="fas fa-search mb-2 text-2xl"></i>
+          <p>No apps found matching "${query}"</p>
+        `;
+        appGrid.appendChild(message);
+      }
+    }
+
+    // Add event listeners for search input
+    document.addEventListener('DOMContentLoaded', () => {
+      const appSearchInput = document.getElementById('app-search-input');
+      if (appSearchInput) {
+        // Real-time search as user types
+        appSearchInput.addEventListener('input', () => {
+          searchApps();
+        });
+
+        // Search when Enter key is pressed
+        appSearchInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            searchApps();
+          }
+        });
+      }
+    });
+
+    function proxySearch() {
+      const searchInput = document.getElementById('proxy-search');
+      const query = searchInput.value.trim();
+      
+      if (query) {
+        const urlPattern = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+        
+        let searchUrl;
+        if (urlPattern.test(query)) {
+          searchUrl = query.startsWith('http') ? query : `https://${query}`;
+        } else {
+          searchUrl = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+        }
+        
+        const sidePanel = document.getElementById('side-panel');
+        const updateNotificationBtn = document.getElementById('update-notification-btn');
+        
+        sidePanel.innerHTML = `
+          <button id="close-panel" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-white z-50" onclick="closeSidePanel()">
+            <i class="fas fa-times"></i>
+          </button>
+          <iframe 
+            id="search-iframe" 
+            src="${searchUrl}" 
+            class="w-full h-full border-none"
+          ></iframe>
+        `;
+        
+        sidePanel.classList.add('active');
+        updateNotificationBtn.style.display = 'none';
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.querySelector('.sidebar');
+      sidebar.classList.toggle('active');
+    }
+
+    function openUpdateNotification() {
+      const updateModal = document.getElementById('update-notification-modal');
+      const updateDot = document.getElementById('update-dot');
+      
+      updateModal.classList.toggle('show');
+      updateDot.classList.add('hidden'); 
+    }
+
+    function closeUpdateNotification() {
+      const updateModal = document.getElementById('update-notification-modal');
+      
+      updateModal.classList.remove('show');
+    }
+
+    document.addEventListener('click', (e) => {
+      const updateModal = document.getElementById('update-notification-modal');
+      const updateBtn = document.getElementById('update-notification-btn');
+      
+      if (updateModal.classList.contains('show') && 
+          !updateModal.contains(e.target) && 
+          !updateBtn.contains(e.target)) {
+        closeUpdateNotification();
+      }
+    });
+
+    function toggleAutoClearHistory(enabled) {
+      localStorage.setItem('autoClearHistory', enabled);
+      
+      if (enabled) {
+        // Set up event listener for browser exit
+        window.addEventListener('beforeunload', clearBrowserData);
+      } else {
+        // Remove event listener if disabled
+        window.removeEventListener('beforeunload', clearBrowserData);
+      }
+    }
+
+    function clearBrowserData() {
+      try {
+        // Clear local storage
+        localStorage.clear();
+        
+        // Clear session storage
+        sessionStorage.clear();
+        
+        // Clear IndexedDB databases
+        if (window.indexedDB) {
+          const request = indexedDB.databases();
+          request.then((databases) => {
+            databases.forEach((database) => {
+              indexedDB.deleteDatabase(database.name);
+            });
+          }).catch((error) => {
+            console.error('Error clearing IndexedDB databases:', error);
+          });
+        }
+        
+        // Clear browser cache via service workers (limited effectiveness)
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then((registrations) => {
+            registrations.forEach((registration) => {
+              registration.unregister();
+            });
+          }).catch((error) => {
+            console.error('Error unregistering service workers:', error);
+          });
+        }
+      } catch (error) {
+        console.error('Error in clearBrowserData:', error);
+      }
+    }
+
+    // Tab cloaking functionality
+    function updateTabCloak(type) {
+      const customTitle = document.getElementById('custom-title');
+      const customIcon = document.getElementById('custom-icon');
+      
+      let title = '';
+      let icon = '';
+      
+      switch(type) {
+        case 'google':
+          title = 'Google';
+          icon = 'https://www.google.com/favicon.ico';
+          break;
+        case 'drive':
+          title = 'Google Drive';
+          icon = 'https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png';
+          break;
+        case 'docs':
+          title = 'Google Docs';
+          icon = 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico';
+          break;
+        case 'classroom':
+          title = 'Google Classroom';
+          icon = 'https://ssl.gstatic.com/classroom/ic_product_classroom_32.png';
+          break;
+        case 'canvas':
+          title = 'Canvas';
+          icon = 'https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico';
+          break;
+        case 'zoom':
+          title = 'Zoom';
+          icon = 'https://st1.zoom.us/zoom.ico';
+          break;
+        case 'default':
+          title = 'Void - A Unblocked Proxy';
+          icon = '/Screenshot_2025-05-18_11.25.04_AM-removebg-preview.png';
+          break;
+        default:
+          if (customTitle && customTitle.value) {
+            title = customTitle.value;
+          }
+          if (customIcon && customIcon.value) {
+            icon = customIcon.value;
+          }
+          break;
+      }
+
+      // Update the page title and favicon
+      document.title = title;
+      
+      // Update favicon
+      let favicon = document.querySelector("link[rel~='icon']");
+      if (!favicon) {
+        favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        document.head.appendChild(favicon);
+      }
+      favicon.href = icon;
+      
+      // Save the cloak settings to localStorage
+      localStorage.setItem('tabCloak', type);
+      localStorage.setItem('customTitle', customTitle ? customTitle.value : '');
+      localStorage.setItem('customIcon', customIcon ? customIcon.value : '');
+    }
+
+    // Handle about:blank cloaking
+    function openInAboutBlank() {
+      const win = window.open('about:blank', '_blank');
+      if (win) {
+        win.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>${document.title}</title>
+              <link rel="icon" type="image/x-icon" href="${document.querySelector("link[rel~='icon']").href}">
+            </head>
+            <body>
+              <iframe src="${window.location.href}" frameborder="0" style="position:fixed;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+            </body>
+          </html>
+        `);
+      } else {
+        alert('Please enable popups for about:blank cloaking to work');
+      }
+    }
+
+    // Load saved cloak settings on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedCloak = localStorage.getItem('tabCloak');
+      const savedTitle = localStorage.getItem('customTitle');
+      const savedIcon = localStorage.getItem('customIcon');
+      
+      if (savedCloak) {
+        // Update the select element to match saved setting
+        const select = document.getElementById('tab-cloak');
+        if (select) {
+          select.value = savedCloak;
+        }
+        
+        // Apply the saved cloak
+        updateTabCloak(savedCloak);
+      }
+      
+      // Set up custom fields if they exist
+      const customTitle = document.getElementById('custom-title');
+      const customIcon = document.getElementById('custom-icon');
+      
+      if (customTitle && savedTitle) {
+        customTitle.value = savedTitle;
+      }
+      if (customIcon && savedIcon) {
+        customIcon.value = savedIcon;
+      }
+      
+      // Set up event listeners for the cloak selector
+      const tabCloak = document.getElementById('tab-cloak');
+      if (tabCloak) {
+        tabCloak.addEventListener('change', (e) => {
+          updateTabCloak(e.target.value);
+        });
+      }
+      
+      // Set up event listener for about:blank button
+      const aboutBlankBtn = document.getElementById('about-blank');
+      if (aboutBlankBtn) {
+        aboutBlankBtn.addEventListener('click', openInAboutBlank);
+      }
+      
+      // Set particles to be on by default
+      const particlesToggle = document.getElementById('particles-toggle');
+      if (particlesToggle) {
+        particlesToggle.checked = true;
+        toggleParticles(true);
+      }
+
+      // Retrieve and apply saved settings
+      const savedFontSize = localStorage.getItem('fontSize') || 16;
+      const savedParticlesEnabled = localStorage.getItem('particlesEnabled') !== null 
+        ? localStorage.getItem('particlesEnabled') === 'true' 
+        : true; // Default to true
+      const savedParticlesAmount = localStorage.getItem('particlesAmount') || 100;
+      const savedParticlesSpeed = localStorage.getItem('particlesSpeed') || 2;
+
+      // Apply font size
+      document.getElementById('font-size-slider').value = savedFontSize;
+      updateFontSize(savedFontSize);
+
+      // Apply particles settings
+      if (particlesToggle) {
+        particlesToggle.checked = savedParticlesEnabled;
+        toggleParticles(savedParticlesEnabled);
+      }
+
+      // Apply particles amount and speed if particles are enabled
+      if (savedParticlesEnabled) {
+        document.getElementById('particles-amount').value = savedParticlesAmount;
+        document.getElementById('particles-speed').value = savedParticlesSpeed;
+        updateParticlesAmount(savedParticlesAmount);
+        updateParticlesSpeed(savedParticlesSpeed);
+      }
+
+      // Initial time greeting
+      getTimeGreeting();
+    });
+
+    let musicPlayer = null;
+    let isPlaying = false;
+
+    function toggleMusic() {
+      const playIcon = document.getElementById('play-icon');
+      const musicPlayer = document.getElementById('music-player-iframe');
+      
+      if (isPlaying) {
+        playIcon.className = 'fas fa-play';
+        isPlaying = false;
+      } else {
+        playIcon.className = 'fas fa-pause';
+        isPlaying = true;
+      }
+    }
+
+    function nextTrack() {
+      // Simulate track change
+      const titles = [
+        'LumaBeats Collection',
+        'Ambient Synthwave',
+        'Cyberpunk Dreams',
+        'Neon Nights',
+        'Digital Horizons'
+      ];
+      const currentTitle = document.getElementById('track-title');
+      const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+      currentTitle.textContent = randomTitle;
+    }
+
+    function openMusicPlayer() {
+      const sidePanel = document.getElementById('side-panel');
+      const updateNotificationBtn = document.getElementById('update-notification-btn');
+      
+      sidePanel.innerHTML = `
+        <button id="close-panel" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-white z-50" onclick="closeSidePanel()">
+          <i class="fas fa-times"></i>
+        </button>
+        <iframe 
+          id="music-player-iframe" 
+          src="https://lumabeats-com.pages.dev"
+          class="w-full h-full border-none"
+        ></iframe>
+      `;
+      
+      sidePanel.classList.add('active');
+      updateNotificationBtn.style.display = 'none';
+    }
+  </script>
+
+  <script>
+    let currentBackground = localStorage.getItem('background') || 'particles';
+    let animationFrameId = null;
+
+    function setBackground(type) {
+      // Save selection
+      localStorage.setItem('background', type);
+      currentBackground = type;
+      
+      // Reset all backgrounds
+      document.getElementById('particles-js').style.display = 'none';
+      document.getElementById('waves-bg').style.display = 'none';
+      document.getElementById('stars-bg').style.display = 'none';
+      document.getElementById('matrix-bg').style.display = 'none';
+      document.getElementById('bubbles-bg').style.display = 'none';
+      
+      // Cancel any existing animation
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      
+      // Update active state of buttons
+      document.querySelectorAll('[data-background]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.background === type);
+      });
+      
+      // Initialize selected background
+      switch(type) {
+        case 'particles':
+          document.getElementById('particles-js').style.display = 'block';
+          if (window.pJSDom && window.pJSDom[0]) {
+            window.pJSDom[0].pJS.fn.vendors.start();
+          }
+          break;
+          
+        case 'waves':
+          initWaves();
+          break;
+          
+        case 'stars':
+          initStars();
+          break;
+          
+        case 'matrix':
+          initMatrix();
+          break;
+          
+        case 'bubbles':
+          initBubbles();
+          break;
+      }
+    }
+
+    function initWaves() {
+      const canvas = document.getElementById('waves-bg');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      
+      let time = 0;
+      function animate() {
+        ctx.fillStyle = 'rgba(10, 15, 31, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        for(let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.strokeStyle = `hsla(${220 + i * 20}, 70%, 60%, 0.2)`;
+          ctx.lineWidth = 2;
+          
+          for(let x = 0; x < canvas.width; x += 5) {
+            const y = Math.sin(x * 0.01 + time + i) * 50 + canvas.height/2;
+            ctx.lineTo(x, y);
+          }
+          
+          ctx.stroke();
+        }
+        
+        time += 0.02;
+        if(currentBackground === 'waves') {
+          animationFrameId = requestAnimationFrame(animate);
+        }
+      }
+      animate();
+    }
+
+    function initStars() {
+      const canvas = document.getElementById('stars-bg');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      
+      const stars = Array.from({length: 200}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speed: Math.random() * 0.5 + 0.1
+      }));
+      
+      function animate() {
+        ctx.fillStyle = 'rgba(10, 15, 31, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        stars.forEach(star => {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+          ctx.fill();
+          
+          star.y += star.speed;
+          if(star.y > canvas.height) {
+            star.y = 0;
+            star.x = Math.random() * canvas.width;
+          }
+        });
+        
+        if(currentBackground === 'stars') {
+          animationFrameId = requestAnimationFrame(animate);
+        }
+      }
+      animate();
+    }
+
+    function initMatrix() {
+      const canvas = document.getElementById('matrix-bg');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      
+      const chars = '01'.split('');
+      const drops = [];
+      const fontSize = 14;
+      
+      for(let i = 0; i < canvas.width/fontSize; i++) {
+        drops[i] = 1;
+      }
+      
+      function animate() {
+        ctx.fillStyle = 'rgba(10, 15, 31, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = '#0f0';
+        ctx.font = fontSize + 'px monospace';
+        
+        for(let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          
+          if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+        
+        if(currentBackground === 'matrix') {
+          animationFrameId = requestAnimationFrame(animate);
+        }
+      }
+      animate();
+    }
+
+    function initBubbles() {
+      const canvas = document.getElementById('bubbles-bg');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      
+      const bubbles = Array.from({length: 50}, () => ({
+        x: Math.random() * canvas.width,
+        y: canvas.height + Math.random() * 100,
+        radius: Math.random() * 20 + 5,
+        speed: Math.random() * 2 + 1,
+        hue: Math.random() * 60 + 180
+      }));
+      
+      function animate() {
+        ctx.fillStyle = 'rgba(10, 15, 31, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        bubbles.forEach(bubble => {
+          ctx.beginPath();
+          ctx.arc(bubble.x, bubble.y, bubble.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${bubble.hue}, 70%, 60%, 0.2)`;
+          ctx.fill();
+          
+          bubble.y -= bubble.speed;
+          if(bubble.y + bubble.radius < 0) {
+            bubble.y = canvas.height + bubble.radius;
+            bubble.x = Math.random() * canvas.width;
+          }
+        });
+        
+        if(currentBackground === 'bubbles') {
+          animationFrameId = requestAnimationFrame(animate);
+        }
+      }
+      animate();
+    }
+
+    // Initialize background on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      setBackground(currentBackground);
+    });
+  </script>
+
+  <script>
+    function filterMusicByCategory(category) {
+      if (category === 'all') {
+        loadTrack(0);
+        return;
+      }
+      
+      const trackIndex = musicTracks.findIndex(track => track.category === category);
+      if (trackIndex !== -1) {
+        loadTrack(trackIndex);
+      }
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const typingText = document.getElementById('typing-text');
+      const texts = [
+        'Welcome to perfection.',
+        'Welcome to Void.',
+        'Welcome to freedom.'
+      ];
+      let currentTextIndex = 0;
+
+      function typeText(text) {
+        let charIndex = 0;
+        typingText.textContent = '';
+        
+        function type() {
+          if (charIndex < text.length) {
+            typingText.textContent += text.charAt(charIndex);
+            charIndex++;
+            setTimeout(type, 100);
+          } else {
+            // Wait before starting deletion
+            setTimeout(deleteText, 2000);
+          }
+        }
+
+        function deleteText() {
+          if (typingText.textContent.length > 0) {
+            typingText.textContent = typingText.textContent.slice(0, -1);
+            setTimeout(deleteText, 50);
+          } else {
+            // Move to next text
+            currentTextIndex = (currentTextIndex + 1) % texts.length;
+            setTimeout(() => typeText(texts[currentTextIndex]), 500);
+          }
+        }
+
+        type();
+      }
+
+      // Start the animation
+      typeText(texts[0]);
+
+      // Check if user has visited before and show welcome modal if not
+      const savedName = localStorage.getItem('userName');
+      const welcomeModal = document.getElementById('welcome-modal');
+      
+      if (!savedName && welcomeModal) {
+        welcomeModal.style.display = 'flex';
+        welcomeModal.style.opacity = '1';
+        getTimeGreeting();
+      } else if (savedName) {
+        getTimeGreeting();
+      }
+    });
+  </script>
+
+  <script src="/script.js"></script>
+</body>
+</html>
